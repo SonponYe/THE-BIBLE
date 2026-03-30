@@ -1,41 +1,93 @@
-So THE BIBLE is going to be a mobile app that does all what current mbile apps do but I just want to build it for me so I can check it off my bucket list 
 
-- the structure for now just seems not hit me but firstly I have some things decided upon:
-1. It is going to be a mobile with just going through the 66 books for the MVP
+# THE BIBLE
 
-2. then add some what of a bible thesaurus for bible word lookup that gives the scripture found 
+Personal bucket-list project: a mobile Bible app focused on scripture reading, word lookup, and context search.
 
-3. i want to integrate an AI that basically gives context for some bible story , not like
-   taking over the work of the spirit by giving revalation or its(AI) of what is wrong or right but
-   for searching context of scriptures. 
-   eg . where in the scripture was scriptures mentions ... (I will explicitly telll AI not to give its views on anything as well)
+## Product Direction
 
-4. I do not know now how it will get the info as a mobile app but chale no stress aii
-   i will learn how to do so in no time.. or some time 
+Build a simple, focused mobile experience first.
 
-5. 2. How is it even going to fetch data eiiiii
+1. Read through all 66 books (MVP core).
+2. Bible thesaurus lookup (word to scripture references).
+3. AI-assisted context search for scripture background and references.
 
+AI guardrail:
+- AI should provide context and search support only.
+- AI should not provide doctrinal rulings, revelation claims, or moral verdicts.
 
+## MVP Scope
 
+1. Book/chapter/verse navigation for all 66 books.
+2. Search and browse scripture text.
+3. Bible thesaurus lookup with linked verses.
+4. Basic context query flow ("where is X mentioned?").
+5. Clean mobile-first UI for reading.
 
-   POST MVP
-1. it might also include......(waiting for the spirit chale)
-2. So it essentially has the theological, scriptural, language interface and word lookup 
+## Post-MVP Scope
 
+1. Expand theological and scriptural study tools.
+2. Improve language interface support.
+3. Add more advanced discovery and cross-reference features.
 
+## Starter Stack Choice
 
+Chosen starter stack: Expo React Native (TypeScript).
 
+Why this stack:
+- Fast setup for mobile development.
+- Cross-platform support from one codebase.
+- Simple path to iterate quickly on MVP features.
 
+## Project Structure
 
+```text
+THE-BIBLE/
+   backend/
+   data/
+   docs/
+      planning/
+   mobile/
+      src/
+         features/
+            bible-books/
+            thesaurus/
+            ai-context/
+            language-interface/
+         services/
+            api/
+            ai/
+         data/
+   scripts/
+   shared/
+```
 
+## Timeline And Milestones
 
+Target completion window: before end of April.
+Stretch target: April 15.
 
+### Milestone 1: Foundation (Week 1)
+1. Finalize scaffold and folders.
+2. Confirm data source options for Bible text.
+3. Define screen flow for reader, lookup, and context search.
 
+### Milestone 2: Reading MVP (Week 2)
+1. Add 66-book navigation model.
+2. Add chapter and verse reading flow.
+3. Add basic search entry points.
 
+### Milestone 3: Lookup MVP (Week 3)
+1. Add thesaurus data model.
+2. Wire word lookup to verse references.
+3. Validate response quality and speed.
 
+### Milestone 4: AI Context MVP (Week 4)
+1. Add AI context query endpoint/service layer.
+2. Add guardrail prompts for context-only output.
+3. Ship MVP pass and cleanup.
 
+## Open Questions
 
-
-
-// I should actually find a way to finish this before april ending 
-// cause I want it to be done by april 15th
+1. Final source for Bible text and licensing.
+2. Whether to use local bundled data or remote API for text.
+3. AI provider choice and cost limits.
