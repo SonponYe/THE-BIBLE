@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "THE BIBLE",
+    "slug": "the-bible",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "assetBundlePatterns": [
+      "**/*"
+    ]
+  }
+}
