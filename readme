@@ -1,13 +1,12 @@
-
 # THE BIBLE
 
-Personal bucket-list project: a mobile Bible app focused on scripture reading, word lookup, and context search.
+Personal bucket-list project: a mobile Bible app focused on scripture reading, **listening**, word lookup, and context search.
 
 ## Product Direction
 
-Build a simple, focused mobile experience first.
+Build a simple, focused mobile experience first — one that treats listening as equal to reading, not an afterthought bolted on later.
 
-1. Read through all 66 books (MVP core).
+1. Read AND listen through all 66 books (MVP core) — every chapter should be playable as audio, not just displayed as text.
 2. Bible thesaurus lookup (word to scripture references).
 3. AI-assisted context search for scripture background and references.
 
@@ -19,15 +18,29 @@ AI guardrail:
 
 1. Book/chapter/verse navigation for all 66 books.
 2. Search and browse scripture text.
-3. Bible thesaurus lookup with linked verses.
-4. Basic context query flow ("where is X mentioned?").
-5. Clean mobile-first UI for reading.
+3. **Audio playback ("listen mode") for chapters** — play/pause, skip verse/chapter, playback speed control, and verse-by-verse highlighting synced to audio.
+4. Bible thesaurus lookup with linked verses.
+5. Basic context query flow ("where is X mentioned?").
+6. Clean mobile-first UI that works equally well for reading and for listening (e.g. usable one-handed, screen-off/background audio playback support).
 
 ## Post-MVP Scope
 
 1. Expand theological and scriptural study tools.
-2. Improve language interface support.
+2. Improve language interface support (including multilingual audio, not just multilingual text).
 3. Add more advanced discovery and cross-reference features.
+4. Offline audio downloads for chapters/books.
+
+## Audio Bible Sources
+
+Rather than recording narration from scratch, there are established free/open audio Bible catalogs worth evaluating first — these are the realistic starting points:
+
+- **Bible Brain API (Faith Comes By Hearing)** — https://www.faithcomesbyhearing.com / API at biblebrain.com. Large free catalog of Bible audio recordings across many languages and translations, purpose-built for app developers. Likely the strongest first candidate.
+- **Bible.is** — https://bible.is — Faith Comes By Hearing's own consumer site/app, same underlying audio catalog as Bible Brain, useful for sanity-checking coverage per version/language before integrating the API.
+- **API.Bible (American Bible Society)** — https://scripture.api.bible — text-first Bible API; some Bible versions include audio content resources. Worth checking alongside Bible Brain for version coverage and licensing terms.
+- **LibriVox** — https://librivox.org — volunteer-read, public-domain audiobook recordings, including full King James Bible readings. Public domain, no API, but freely downloadable MP3s — a fallback if licensed catalogs don't fit.
+- **Internet Archive (archive.org)** — public-domain audio Bible recordings (KJV and others) mirrored/hosted here, similarly usable as a fallback source.
+
+Open item before committing: confirm licensing, attribution requirements, and usage limits for whichever source is chosen — free-to-listen does not always mean free-to-redistribute-in-app.
 
 ## Starter Stack Choice
 
@@ -37,6 +50,7 @@ Why this stack:
 - Fast setup for mobile development.
 - Cross-platform support from one codebase.
 - Simple path to iterate quickly on MVP features.
+- Solid audio support via `expo-av`/`expo-audio` for background playback, scrubbing, and speed control.
 
 ## Project Structure
 
@@ -50,11 +64,13 @@ THE-BIBLE/
       src/
          features/
             bible-books/
+            audio-reading/
             thesaurus/
             ai-context/
             language-interface/
          services/
             api/
+            audio/
             ai/
          data/
    scripts/
@@ -69,12 +85,14 @@ Stretch target: April 15.
 ### Milestone 1: Foundation (Week 1)
 1. Finalize scaffold and folders.
 2. Confirm data source options for Bible text.
-3. Define screen flow for reader, lookup, and context search.
+3. Confirm audio Bible source (Bible Brain/API.Bible/fallback) and licensing terms.
+4. Define screen flow for reader/listener, lookup, and context search.
 
-### Milestone 2: Reading MVP (Week 2)
+### Milestone 2: Reading & Listening MVP (Week 2)
 1. Add 66-book navigation model.
 2. Add chapter and verse reading flow.
-3. Add basic search entry points.
+3. Add audio playback ("listen mode") wired to chosen audio source, with verse-sync highlighting.
+4. Add basic search entry points.
 
 ### Milestone 3: Lookup MVP (Week 3)
 1. Add thesaurus data model.
@@ -90,4 +108,5 @@ Stretch target: April 15.
 
 1. Final source for Bible text and licensing.
 2. Whether to use local bundled data or remote API for text.
-3. AI provider choice and cost limits.
+3. Final source for Bible **audio** and licensing (Bible Brain/FCBH, API.Bible, or public-domain fallback).
+4. AI provider choice and cost limits.
